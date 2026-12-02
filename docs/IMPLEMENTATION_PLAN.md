@@ -38,6 +38,6 @@ Principe : le **Director** ne connaît que l'interface `Presenter`. Le jeu (`App
 | Interface (titre, intro, HUD, dialogues, énigmes, journal, fins, certificat, enquête, réglages) | fait |
 | Audio génératif | fait (à remplacer par des fichiers finaux si souhaité) |
 | Mode debug `?debug=1` | fait |
-| Tests e2e ordinateur + mobile | écrits, validation en cours |
+| Tests e2e ordinateur, mobile paysage et portrait | fait (10 tests, tous passent) |
 | Docs, Docker/Nginx, Cloudflare Pages | fait |
 | Assets définitifs générés par IA | **à faire** : voir `ASSET_GENERATION.md` |
