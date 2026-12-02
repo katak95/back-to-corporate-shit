@@ -15,7 +15,7 @@
     "validate:content": "vitest run tests/unit/content.test.ts",
     "assets:brand": "node tools/make-brand-images.ts",
     "docs": "node tools/gen-docs.ts",
-    "dns:ovh": "node tools/ovh-dns.ts"
+    "dns:ovh": "node --use-env-proxy tools/ovh-dns.ts"
   },
   "dependencies": {
     "phaser": "^3.90.0"

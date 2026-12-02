@@ -42,7 +42,7 @@ Le workflow `.github/workflows/pages.yml` teste, construit et publie le jeu à c
 Mise en place (une seule fois) :
 
 1. Dépôt → *Settings* → *Pages* → *Build and deployment* → *Source* : **GitHub Actions**.
-2. DNS : `back2corporate.zephyr1.fr` en **CNAME** vers `katak95.github.io.`. Le script le crée via l'API OVH (variables `OVH_APPLICATION_KEY`, `OVH_APPLICATION_SECRET`, `OVH_CONSUMER_KEY` ; droits nécessaires : `GET/POST /domain/zone/zephyr1.fr/*`). Sans `--apply`, il affiche seulement ce qu'il ferait ; il n'écrase jamais un enregistrement existant.
+2. DNS : `back2corporate.zephyr1.fr` en **CNAME** vers `katak95.github.io.`. Le script le crée via l'API OVH (identifiants dans `.env.ovh`, à copier depuis `.env.ovh.example` qui explique comment créer les clés, ou variables d'environnement `OVH_APPLICATION_KEY`, `OVH_APPLICATION_SECRET`, `OVH_CONSUMER_KEY` ; droits nécessaires : `GET/POST /domain/zone/zephyr1.fr/*`). Sans `--apply`, il affiche seulement ce qu'il ferait ; il n'écrase jamais un enregistrement existant.
 
    ```bash
    npm run dns:ovh -- --apply

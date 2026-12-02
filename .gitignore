@@ -8,3 +8,6 @@ playwright-report/
 # Photos personnelles de référence (non publiées)
 docs/reference/eric/*
 !docs/reference/eric/README.md
+
+# Identifiants OVH locaux
+.env.ovh

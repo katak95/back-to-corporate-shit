@@ -4,12 +4,24 @@
  *
  *   OVH_APPLICATION_KEY, OVH_APPLICATION_SECRET, OVH_CONSUMER_KEY  (obligatoires)
  *   OVH_ENDPOINT (défaut https://eu.api.ovh.com/1.0)
+ * Lues dans l'environnement ou, à défaut, dans le fichier .env.ovh (modèle : .env.ovh.example).
  *
  * Usage : node tools/ovh-dns.ts [--apply]
  *   sans --apply : affiche seulement ce qui serait fait (lecture seule).
  * N'écrase jamais un enregistrement existant différent : il faut le supprimer à la main.
  */
 import { createHash } from 'node:crypto';
+import { existsSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+
+// Fichier local .env.ovh (voir .env.ovh.example) ; l'environnement reste prioritaire.
+const envFile = resolve(import.meta.dirname, '..', '.env.ovh');
+if (existsSync(envFile)) {
+  for (const raw of readFileSync(envFile, 'utf8').split('\n')) {
+    const m = /^\s*([A-Z_]+)\s*=\s*(.*?)\s*$/.exec(raw);
+    if (m && m[2] && !process.env[m[1]!]) process.env[m[1]!] = m[2];
+  }
+}
 
 const ZONE = 'zephyr1.fr';
 const SUB = 'back2corporate';
