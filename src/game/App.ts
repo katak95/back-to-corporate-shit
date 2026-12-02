@@ -77,7 +77,12 @@ export class App implements Presenter {
     this.ui = h('div', { id: 'ui' });
     this.fade = h('div', { class: 'fade' });
     this.frame = h('div', { id: 'frame' }, stage, this.ui);
-    host.append(this.frame, h('div', { class: 'rotate-hint', id: 'rotate-hint' }, h('span', {}, '⟳'), ' Pour plus de confort, tournez votre appareil en paysage.', h('button', { onclick: (e: Event) => (e.currentTarget as HTMLElement).parentElement!.remove() }, 'OK')));
+    const rotateHint = h('div', { class: 'rotate-hint', id: 'rotate-hint' }, h('span', {}, '⟳'), ' Plus confortable en paysage (le portrait reste jouable).', h('button', { onclick: () => rotateHint.remove() }, 'OK'));
+    host.append(this.frame, rotateHint);
+    window.setTimeout(() => {
+      rotateHint.classList.add('out');
+      window.setTimeout(() => rotateHint.remove(), 500);
+    }, 7000);
     this.hud = new Hud(this.ui, content.items, {
       journal: () => void this.openJournal(),
       hint: () => void this.giveHint(),

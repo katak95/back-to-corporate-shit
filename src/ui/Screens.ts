@@ -4,7 +4,7 @@ import { GAUGE_LABELS } from '../engine/GameEngine';
 import { assetUrl } from '../art/registry';
 import { CERTIFICATE, CREDITS, GAME_EDITION, GAME_SLOGAN, GAME_SUBTITLE, GAME_TITLE, INTRO, QUIT_FORM, SURVEY } from '../content/screens';
 import { drawCertificate } from './certificate';
-import { focusFirst, h, sleep } from './dom';
+import { focusFirst, h, sleep, isTouch } from './dom';
 
 export interface TitleActions {
   newGame(): void;
@@ -255,7 +255,7 @@ export class Screens {
         img,
         h('div', { class: 'intro-shade' }),
         text,
-        h('div', { class: 'intro-hint' }, 'Cliquez pour continuer'),
+        h('div', { class: 'intro-hint' }, isTouch() ? 'Touchez l’écran pour continuer' : 'Cliquez pour continuer'),
         h('button', { class: 'skip', id: 'intro-skip', onclick: (e: Event) => { e.stopPropagation(); finish(); } }, 'Passer l’introduction ›'),
       );
       this.layer.onclick = () => next();
