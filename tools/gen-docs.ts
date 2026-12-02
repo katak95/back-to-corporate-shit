@@ -32,7 +32,7 @@ function assetDoc(assets: A[], audio: Au[]): string {
   out.push(
     '## Principe',
     '',
-    "Chaque asset existe d'abord sous forme de **placeholder procédural** (dessiné en Canvas 2D par `src/art/`). Pour le remplacer, il suffit de déposer le fichier définitif au chemin indiqué dans `public/` : il est détecté au build (`virtual:available-assets`) et utilisé automatiquement à la place du placeholder. Aucune autre modification n'est nécessaire. La liste des fichiers encore manquants est visible dans le panneau développeur (`?debug=1`, section « Assets manquants ») et dans la galerie (`/gallery.html`, en développement).",
+    "Chaque asset existe d'abord sous forme de **placeholder procédural** (dessiné en Canvas 2D par `src/art/`). Pour le remplacer, il suffit de déposer le fichier définitif au chemin indiqué dans `public/` : il est détecté au build (`virtual:available-assets`). Pour les visuels opaques (décors, illustrations), on peut déposer à la place la même image en `.webp` (même chemin, extension changée), bien plus légère et utilisé automatiquement à la place du placeholder. Aucune autre modification n'est nécessaire. La liste des fichiers encore manquants est visible dans le panneau développeur (`?debug=1`, section « Assets manquants ») et dans la galerie (`/gallery.html`, en développement).",
     '',
     'Respecter **exactement** les dimensions : les zones cliquables, la profondeur et la zone de marche sont calées sur une scène de 1920×1080.',
     '',

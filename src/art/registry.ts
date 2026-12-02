@@ -15,14 +15,23 @@ import { ITEM_PAINTERS } from './items';
 const AVAILABLE = new Set<string>(available);
 const EXPRESSIONS: Expression[] = ['surprised', 'weary', 'satisfied', 'confused'];
 
+/**
+ * Fichier définitif présent pour cet asset : le chemin exact du manifeste,
+ * ou à défaut son équivalent `.webp` (bien plus léger pour les décors opaques).
+ */
+function resolveFile(def: AssetDef | undefined): string | null {
+  if (!def) return null;
+  if (AVAILABLE.has(def.file)) return def.file;
+  const webp = def.file.replace(/\.png$/, '.webp');
+  return webp !== def.file && AVAILABLE.has(webp) ? webp : null;
+}
+
 export function hasFinal(key: string): boolean {
-  const def = ASSET_BY_KEY[key];
-  return !!def && AVAILABLE.has(def.file);
+  return resolveFile(ASSET_BY_KEY[key]) !== null;
 }
 
 export function finalUrl(key: string): string | null {
-  const def = ASSET_BY_KEY[key];
-  return def && AVAILABLE.has(def.file) ? def.file : null;
+  return resolveFile(ASSET_BY_KEY[key]);
 }
 
 export function hasFinalAudio(file: string): boolean {
@@ -32,7 +41,7 @@ export function hasFinalAudio(file: string): boolean {
 /** Liste des assets encore en placeholder (mode développeur). */
 export function missingAssets(): { visuals: AssetDef[]; audio: string[] } {
   return {
-    visuals: ASSETS.filter((a) => !AVAILABLE.has(a.file)),
+    visuals: ASSETS.filter((a) => resolveFile(a) === null),
     audio: AUDIO.filter((a) => !AVAILABLE.has(a.file)).map((a) => a.file),
   };
 }
