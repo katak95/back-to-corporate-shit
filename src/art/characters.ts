@@ -442,8 +442,8 @@ function drawHair(ctx: Ctx, L: PersonLook, cx: number, cy: number, rx: number, r
       ctx.globalAlpha = 1;
       break;
     case 'sides':
-      ellipse(ctx, cx - rx + 2 * k, cy - 8 * k, 10 * k, 20 * k, g, OUT, 2 * k);
-      ellipse(ctx, cx + rx - 2 * k, cy - 8 * k, 10 * k, 20 * k, g, OUT, 2 * k);
+      ellipse(ctx, cx - rx + 5 * k, cy - 12 * k, 6 * k, 14 * k, g);
+      ellipse(ctx, cx + rx - 5 * k, cy - 12 * k, 6 * k, 14 * k, g);
       ctx.globalAlpha = 0.25;
       ellipse(ctx, cx - 6 * k, top + 14 * k, 16 * k, 8 * k, '#fff');
       ctx.globalAlpha = 1;
@@ -576,25 +576,22 @@ export function drawPortrait(ctx: Ctx, L: PersonLook, expr: Expression = 'neutra
   if (L.collar === 'turtle') fillRR(ctx, cx - 64, 340, 128, 56, 20, L.shirt, OUT, 3);
   // coiffure arrière (cheveux longs)
   if (L.hairStyle === 'bob' || L.hairStyle === 'curly') {
-    ctx.beginPath();
-    ctx.ellipse(cx, cy + 40, rx + 30, ry + 30, 0, 0, Math.PI * 2);
-    ctx.fillStyle = shade(L.hair, -0.12);
-    ctx.fill();
+    fillRR(ctx, cx - rx - 28, cy - ry - 20, (rx + 28) * 2, ry + 120, 90, shade(L.hair, -0.12));
   }
   // oreilles
   ellipse(ctx, cx - rx + 4, cy + 14, 20, 32, shade(L.skin, -0.08), OUT, 3);
   ellipse(ctx, cx + rx - 4, cy + 14, 20, 32, shade(L.skin, -0.08), OUT, 3);
   // visage
-  ctx.beginPath();
-  ctx.moveTo(cx - rx, cy - 20);
-  ctx.bezierCurveTo(cx - rx, cy - ry - 16, cx + rx, cy - ry - 16, cx + rx, cy - 20);
-  ctx.bezierCurveTo(cx + rx + 2, cy + 70, cx + 50, cy + ry, cx, cy + ry + 2);
-  ctx.bezierCurveTo(cx - 50, cy + ry, cx - rx - 2, cy + 70, cx - rx, cy - 20);
-  ctx.closePath();
+  const face = new Path2D();
+  face.moveTo(cx - rx, cy - 20);
+  face.bezierCurveTo(cx - rx, cy - ry - 16, cx + rx, cy - ry - 16, cx + rx, cy - 20);
+  face.bezierCurveTo(cx + rx + 2, cy + 70, cx + 50, cy + ry, cx, cy + ry + 2);
+  face.bezierCurveTo(cx - 50, cy + ry, cx - rx - 2, cy + 70, cx - rx, cy - 20);
+  face.closePath();
   ctx.fillStyle = rad(ctx, cx - 30, cy - 30, 10, 220, [[0, shade(L.skin, 0.06)], [0.7, L.skin], [1, shade(L.skin, -0.14)]]);
-  ctx.fill();
+  ctx.fill(face);
   ctx.save();
-  ctx.clip();
+  ctx.clip(face);
   // ombre côté droit (lumière venant de la gauche/fenêtre)
   ctx.fillStyle = lin(ctx, cx, 0, cx + rx, 0, [[0, 'rgba(80,40,30,0)'], [1, 'rgba(80,40,30,0.22)']]);
   ctx.fillRect(cx, cy - ry, rx, ry * 2);
@@ -625,7 +622,7 @@ export function drawPortrait(ctx: Ctx, L: PersonLook, expr: Expression = 'neutra
   ctx.restore();
   ctx.strokeStyle = OUT;
   ctx.lineWidth = 4;
-  ctx.stroke();
+  ctx.stroke(face);
   // pommettes / rides d'expression (pattes d'oie quand il sourit)
   if (P.mouth === 'grin' || P.mouth === 'smile' || P.mouth === 'smirk') {
     ctx.globalAlpha = 0.25;

@@ -114,7 +114,7 @@ export const items: Record<string, ItemDef> = {
   b42_filled: {
     id: 'b42_filled',
     name: 'Formulaire B-42 rempli',
-    icon: 'item_b42',
+    icon: 'item_b42_filled',
     origin: 'Formulaire B-42 + crayon',
     usage: 'Doit être tamponné',
     description: "Motif : « Rentrer chez moi. » Durée estimée : « Jusqu'à demain. » Impact : « Aucun, à part sur ma santé mentale (positif). »",

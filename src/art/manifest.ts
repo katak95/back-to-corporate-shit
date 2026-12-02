@@ -169,6 +169,7 @@ export const ASSETS: AssetDef[] = [
   item('item_it_ticket', 'Ticket imprimé « INC0042017 ».'),
   item('item_badge_temp', 'Badge temporaire jaune « VISITEUR PERMANENT ».'),
   item('item_b42', 'Formulaire officiel « B-42 — Demande de sortie ».'),
+  item('item_b42_filled', 'Formulaire B-42 rempli au crayon, champs griffonnés, sans tampon.'),
   item('item_b42_stamped', 'Formulaire B-42 avec grand tampon rouge « VALIDÉ ».'),
   item('item_stamp', 'Tampon encreur en bois.'),
   item('item_orgchart_old', 'Organigramme imprimé, plié, daté 2021.'),
