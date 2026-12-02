@@ -289,6 +289,10 @@ export class App implements Presenter {
     return window.matchMedia('(pointer: coarse)').matches;
   }
 
+  busyReason(): Record<string, boolean | string> {
+    return { mode: this.mode, locked: this.locked, director: this.director.busy, modal: this.screens.modalOpen, screen: this.screens.screenOpen, puzzle: this.puzzleUI.open, dialogue: this.dialogue.visible };
+  }
+
   private get blocked(): boolean {
     return this.mode !== 'play' || this.locked || this.director.busy || this.screens.modalOpen || this.screens.screenOpen || this.puzzleUI.open || this.dialogue.visible;
   }
@@ -630,16 +634,21 @@ export class App implements Presenter {
       if (!x) throw new Error(`Hotspot ${id} absent/invisible dans ${this.engine.state.room}`);
       return x;
     };
+    // Une action de test lancée pendant que le jeu est occupé serait ignorée en silence : on la refuse.
+    const ready = (fn: () => Promise<void>) => {
+      if (this.blocked) throw new Error(`Action refusée : jeu occupé (${JSON.stringify(this.busyReason())})`);
+      return fn();
+    };
     return {
       app: this,
       state: () => this.engine.state,
       mode: () => this.mode,
       busy: () => this.blocked,
       errors: this.errors,
-      use: (id: string) => this.interact(hs(id), 'use'),
-      look: (id: string) => this.interact(hs(id), 'look'),
-      useItem: (item: string, id: string) => this.useItemOn(item, hs(id)),
-      combine: (a: string, b: string) => this.act(async () => this.runFx(this.inv.combine(a, b))),
+      use: (id: string) => ready(() => this.interact(hs(id), 'use')),
+      look: (id: string) => ready(() => this.interact(hs(id), 'look')),
+      useItem: (item: string, id: string) => ready(() => this.useItemOn(item, hs(id))),
+      combine: (a: string, b: string) => ready(() => this.act(async () => this.runFx(this.inv.combine(a, b)))),
       hotspotCenter: (id: string) => {
         const x = hs(id);
         return { x: x.rect.x + x.rect.w / 2, y: x.rect.y + x.rect.h / 2 };

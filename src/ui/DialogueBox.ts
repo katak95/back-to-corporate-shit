@@ -162,8 +162,13 @@ export class DialogueBox {
               class: `choice${c.seen ? ' seen' : ''}`,
               role: 'listitem',
               'data-choice': c.text,
+              // Le tap qui fait avancer la dernière réplique ne doit pas valider le choix
+              // apparu sous le doigt : un clic pointeur n'est accepté que si l'appui a
+              // commencé sur ce bouton (clavier et activation programmatique : detail = 0).
+              onpointerdown: (e: Event) => ((e.currentTarget as HTMLElement).dataset.pressed = '1'),
               onclick: (e: Event) => {
                 e.stopPropagation();
+                if ((e as MouseEvent).detail > 0 && (e.currentTarget as HTMLElement).dataset.pressed !== '1') return;
                 this.choicesEl.replaceChildren();
                 resolve(c.index);
               },

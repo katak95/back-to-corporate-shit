@@ -94,6 +94,11 @@ export class Driver {
         let idx = want ? p.choices.findIndex((c) => c.includes(want)) : -1;
         if (idx >= 0) this.choiceQueue.shift();
         else idx = p.choices.length - 1;
+        if (process.env.E2E_LOG_CHOICES) {
+          console.log(`   choix « ${p.choices[idx]} » parmi ${JSON.stringify(p.choices)}`);
+          const r = await this.page.locator('#dialogue .choice').nth(idx).boundingBox();
+          console.log(`   position ${JSON.stringify(r)} / fenêtre ${JSON.stringify(this.page.viewportSize())}`);
+        }
         await this.press(`#dialogue .choice >> nth=${idx}`);
         idle = 0;
         continue;

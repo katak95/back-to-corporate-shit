@@ -156,7 +156,21 @@ export class Hud {
     this.popup.replaceChildren(
       h('div', { class: 'popup-title' }, hs.name),
       ...actions.map((a) =>
-        h('button', { class: a.primary ? 'primary' : '', onclick: (e: Event) => { e.stopPropagation(); this.closeMenu(); a.fn(); } }, a.label),
+        h(
+          'button',
+          {
+            class: a.primary ? 'primary' : '',
+            // Même garde que les choix de dialogue : le tap qui ouvre le menu ne valide pas une action.
+            onpointerdown: (e: Event) => ((e.currentTarget as HTMLElement).dataset.pressed = '1'),
+            onclick: (e: Event) => {
+              e.stopPropagation();
+              if ((e as MouseEvent).detail > 0 && (e.currentTarget as HTMLElement).dataset.pressed !== '1') return;
+              this.closeMenu();
+              a.fn();
+            },
+          },
+          a.label,
+        ),
       ),
     );
     this.popup.style.left = `${Math.min(85, Math.max(8, (x / 1920) * 100))}%`;
