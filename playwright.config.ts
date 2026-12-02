@@ -7,10 +7,10 @@ export default defineConfig({
   workers: 1,
   reporter: [['list']],
   use: {
-    baseURL: 'http://localhost:4173',
+    baseURL: process.env.E2E_URL ?? 'http://localhost:4173',
     trace: 'off',
   },
-  webServer: {
+  webServer: process.env.E2E_URL ? undefined : {
     command: 'npm run preview',
     url: 'http://localhost:4173',
     reuseExistingServer: true,

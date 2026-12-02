@@ -1,5 +1,5 @@
 import type { KeypadPuzzle, RoomDef } from '../../types';
-import { ach, all, cycle, flag, gauge, give, has, isSet, notSet, puzzle, R, RL, E, L, sfx, stat, counter } from '../dsl';
+import { ach, all, chapterOnce, cycle, flag, gauge, give, has, isSet, notSet, puzzle, R, RL, E, L, sfx, stat, counter } from '../dsl';
 
 /** CHAPITRE 1 — Le bureau d'Éric. 17 h 29. */
 export const bureau: RoomDef = {
@@ -311,6 +311,7 @@ export const bureau: RoomDef = {
     },
   ],
   onEnter: [
+    chapterOnce('ch1'),
     RL(notSet('introLineDone'), [E("17 h 29. Première journée terminée. Il ne me reste qu'à rentrer chez moi.", 'satisfied'), E('Simple formalité.')], [flag('introLineDone')]),
   ],
 };

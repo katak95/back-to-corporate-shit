@@ -12,7 +12,9 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test --trace off",
-    "validate:content": "vitest run tests/unit/content.test.ts"
+    "validate:content": "vitest run tests/unit/content.test.ts",
+    "assets:brand": "node tools/make-brand-images.ts",
+    "docs": "node tools/gen-docs.ts"
   },
   "dependencies": {
     "phaser": "^3.90.0"
