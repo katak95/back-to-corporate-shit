@@ -35,6 +35,22 @@ Puis ouvrir l'URL affichée. Options : `?debug=1` (panneau développeur, F2), `?
 
 Le build est un site statique (`dist/`), aucun serveur applicatif.
 
+### GitHub Pages — https://back2corporate.zephyr1.fr (déploiement principal)
+
+Le workflow `.github/workflows/pages.yml` teste, construit et publie le jeu à chaque push sur `main`.
+
+Mise en place (une seule fois) :
+
+1. Dépôt → *Settings* → *Pages* → *Build and deployment* → *Source* : **GitHub Actions**.
+2. DNS : `back2corporate.zephyr1.fr` en **CNAME** vers `katak95.github.io.`. Le script le crée via l'API OVH (variables `OVH_APPLICATION_KEY`, `OVH_APPLICATION_SECRET`, `OVH_CONSUMER_KEY` ; droits nécessaires : `GET/POST /domain/zone/zephyr1.fr/*`). Sans `--apply`, il affiche seulement ce qu'il ferait ; il n'écrase jamais un enregistrement existant.
+
+   ```bash
+   npm run dns:ovh -- --apply
+   ```
+
+3. *Settings* → *Pages* → *Custom domain* : `back2corporate.zephyr1.fr`, puis cocher **Enforce HTTPS** une fois le certificat émis (quelques minutes à une heure). Le fichier `public/CNAME` porte le même domaine.
+4. Facultatif mais recommandé : vérifier le domaine `zephyr1.fr` dans les paramètres du compte GitHub (*Settings* → *Pages* → *Verified domains*) pour empêcher sa prise de contrôle par un autre dépôt.
+
 ### Cloudflare Pages
 
 1. Pages → *Create a project* → connecter le dépôt.

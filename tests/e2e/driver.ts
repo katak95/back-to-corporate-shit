@@ -139,7 +139,8 @@ export class Driver {
       const answers: [string, string][] = await page.evaluate((id) => (window as any).__EFE__.app.engine.content.puzzles[id].slots.map((s: { id: string; answer: string }) => [s.id, s.answer]), pz.id);
       for (const [slot, value] of answers) await page.selectOption(`#puzzle select[data-slot="${slot}"]`, value);
       await this.press('#slots-validate');
-      await page.waitForTimeout(150);
+      // Réussite : la fiche reste affichée un instant puis se ferme ; échec : retour expliqué.
+      await page.waitForFunction(() => document.querySelector('#puzzle')!.classList.contains('hidden') || !!document.querySelector('.slots-feedback .ko'), undefined, { timeout: 10_000 });
       return;
     }
     // CODIR

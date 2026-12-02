@@ -9,6 +9,7 @@ export default defineConfig({
   use: {
     baseURL: process.env.E2E_URL ?? 'http://localhost:4173',
     trace: 'off',
+    actionTimeout: 15_000,
   },
   webServer: process.env.E2E_URL ? undefined : {
     command: 'npm run preview',
