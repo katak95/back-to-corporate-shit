@@ -44,6 +44,7 @@ export const bureau: RoomDef = {
     { id: 'kit', texture: 'prop_kit', x: 700, y: 612, visibleIf: notSet('took_kit'), depth: 5 },
     { id: 'postit', texture: 'prop_postit', x: 985, y: 452, visibleIf: notSet('took_postit'), depth: 6 },
     { id: 'mug', texture: 'prop_mug', x: 1062, y: 610, visibleIf: notSet('took_mug'), depth: 6 },
+    { id: 'courgette', texture: 'prop_courgette', x: 470, y: 814, depth: 5 },
     { id: 'ring', texture: 'prop_coffee_ring', x: 1062, y: 608, visibleIf: isSet('took_mug'), depth: 5 },
   ],
   hotspots: [
@@ -261,6 +262,17 @@ export const bureau: RoomDef = {
           ],
         },
       ],
+    },
+    {
+      id: 'courgette',
+      name: 'Courgette de Nice',
+      kind: 'object',
+      rect: { x: 442, y: 764, w: 56, h: 52 },
+      walkTo: { x: 480, y: 960 },
+      facing: 'back',
+      verb: 'Prendre',
+      look: 'Une courgette ronde de Nice, calée entre le mug « Ship it » et le sweat. Je ne me souviens pas de l’avoir mise là.',
+      use: 'Hum laissons ça de côté pour le moment...',
     },
     {
       id: 'window',

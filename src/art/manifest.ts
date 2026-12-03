@@ -104,6 +104,7 @@ export const ASSETS: AssetDef[] = [
   prop('prop_kit', 120, 70, "Pochette kit d'accueil blanche et orange avec badge et cordon, posée à plat (vue légèrement plongeante)."),
   prop('prop_postit', 56, 60, 'Post-it jaune avec écriture manuscrite.'),
   prop('prop_mug', 70, 80, "Tasse blanche « J'aime les réunions »."),
+  prop('prop_courgette', 52, 48, 'Courgette ronde de Nice, vert clair moucheté, qui dépasse du carton de souvenirs.'),
   prop('prop_coffee_ring', 70, 30, 'Rond de café sur un bureau avec le nombre « 17 » griffonné.'),
   prop('prop_dsi_counter', 720, 260, 'Comptoir du support IT, face avant, logo « DSI — Support de proximité », sonnette, stylo attaché à une chaînette.'),
   prop('prop_orgchart_wall', 280, 260, "Organigramme imprimé A2 punaisé au mur, daté « 2021 », boîtes et lignes."),

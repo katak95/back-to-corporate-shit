@@ -744,6 +744,13 @@ export function paintCoffeeRing(ctx: Ctx): void {
   text(ctx, '17', 35, 22, { size: 16, color: '#3a2a1a', weight: 700, align: 'center', font: FONT_HAND });
 }
 
+export function paintCourgette(ctx: Ctx): void {
+  ellipse(ctx, 26, 27, 22, 19, '#8fbf5a', '#2f4a1e', 2.5);
+  for (const dx of [-12, -4, 4, 12]) ellipse(ctx, 26 + dx, 28, 2.5, 15, 'rgba(70,110,40,0.35)', 'rgba(0,0,0,0)', 0);
+  ellipse(ctx, 20, 20, 6, 4, 'rgba(255,255,255,0.35)', 'rgba(0,0,0,0)', 0);
+  fillRR(ctx, 23, 2, 7, 9, 2, '#5f7f2e', '#2f4a1e', 2);
+}
+
 export type RoomPainter = (ctx: Ctx) => void;
 
 export const ROOM_PAINTERS: Record<string, RoomPainter> = {
@@ -766,4 +773,5 @@ export const ROOM_PAINTERS: Record<string, RoomPainter> = {
   prop_postit: paintPostit,
   prop_mug: paintMug,
   prop_coffee_ring: paintCoffeeRing,
+  prop_courgette: paintCourgette,
 };

@@ -406,6 +406,23 @@ Sujet : Tasse blanche « J'aime les réunions ».
 Format : 70×80 px, PNG avec transparence.
 ```
 
+### `prop_courgette`
+
+- Fichier : `public/assets/ui/prop_courgette.png`
+- Dimensions : 52×48 px, fond transparent
+
+Prompt :
+
+```text
+Illustration numérique 2D façon jeu d'aventure point & click moderne, inspiration bande dessinée franco-belge contemporaine et films d'animation, contours nets légèrement épais (bleu nuit, jamais noir pur), aplats de couleur avec ombrage doux en deux tons, perspective de face légèrement plongeante, lumière chaude de fin de journée (17 h 30) qui entre par les fenêtres, palette dominante bleu nuit corporate (#0f1b33, #22345c), gris clairs, blanc cassé, accents orange signal (#ff6a13) et ocre chaud. Ambiance satirique mais bienveillante, jamais glauque. Pas de texte lisible sauf indication, pas de logo réel (aucun logo EDF ni Dreev), pas de filigrane.
+
+Objet isolé sur fond transparent (PNG alpha), même perspective et même éclairage que le décor qui le reçoit.
+
+Sujet : Courgette ronde de Nice, vert clair moucheté, qui dépasse du carton de souvenirs.
+
+Format : 52×48 px, PNG avec transparence.
+```
+
 ### `prop_coffee_ring`
 
 - Fichier : `public/assets/ui/prop_coffee_ring.png`
