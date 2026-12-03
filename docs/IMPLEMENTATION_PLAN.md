@@ -36,7 +36,7 @@ Principe : le **Director** ne connaît que l'interface `Presenter`. Le jeu (`App
 | Placeholders procéduraux (décors, PNJ, planche d'Éric, portraits, objets, illustrations) | fait |
 | Scène Phaser (marche A*, profondeur, échelle, calques, hotspots, debug) | fait |
 | Interface (titre, intro, HUD, dialogues, énigmes, journal, fins, certificat, enquête, réglages) | fait |
-| Audio génératif | fait (à remplacer par des fichiers finaux si souhaité) |
+| Audio | fichiers définitifs (Runway) dans `public/assets/audio/`, synthèse WebAudio en secours |
 | Mode debug `?debug=1` | fait |
 | Tests e2e ordinateur, mobile paysage et portrait | fait (10 tests, tous passent) |
 | Docs, Docker/Nginx, Cloudflare Pages | fait |

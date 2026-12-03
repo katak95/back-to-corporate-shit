@@ -40,7 +40,12 @@ export class AudioManager {
   private sfxGain?: GainNode;
   private current?: { key: string; stop: () => void };
   private wanted?: string;
+  /** Bus des fichiers définitifs (niveaux différents des sons synthétisés). */
+  private fileMusicGain?: GainNode;
+  private fileSfxGain?: GainNode;
   private fileMusic?: HTMLAudioElement;
+  /** Bruitages définitifs décodés une fois pour toutes (pas de latence, pas de blocage autoplay). */
+  private buffers = new Map<string, Promise<AudioBuffer | null>>();
   private musicVol = 0.55;
   private sfxVol = 0.8;
 
@@ -55,9 +60,12 @@ export class AudioManager {
     this.ctx = new AC();
     this.musicGain = this.ctx.createGain();
     this.sfxGain = this.ctx.createGain();
-    this.musicGain.connect(this.ctx.destination);
-    this.sfxGain.connect(this.ctx.destination);
+    this.fileMusicGain = this.ctx.createGain();
+    this.fileSfxGain = this.ctx.createGain();
+    for (const g of [this.musicGain, this.sfxGain, this.fileMusicGain, this.fileSfxGain]) g.connect(this.ctx.destination);
     this.applyVolumes();
+    this.preloadSfx();
+    document.addEventListener('visibilitychange', () => this.onVisibility());
     if (this.wanted) {
       const w = this.wanted;
       this.wanted = undefined;
@@ -74,7 +82,62 @@ export class AudioManager {
   private applyVolumes(): void {
     if (this.musicGain) this.musicGain.gain.value = this.musicVol * 0.35;
     if (this.sfxGain) this.sfxGain.gain.value = this.sfxVol * 0.6;
-    if (this.fileMusic) this.fileMusic.volume = this.musicVol;
+    if (this.fileMusicGain) this.fileMusicGain.gain.value = this.musicVol * 0.7;
+    if (this.fileSfxGain) this.fileSfxGain.gain.value = this.sfxVol * 0.9;
+  }
+
+  /** Onglet masqué (ou téléphone verrouillé) : on coupe tout, on reprend au retour. */
+  private onVisibility(): void {
+    if (!this.ctx) return;
+    if (document.hidden) {
+      this.fileMusic?.pause();
+      void this.ctx.suspend();
+    } else {
+      void this.ctx.resume();
+      void this.fileMusic?.play().catch(() => undefined);
+    }
+  }
+
+  private preloadSfx(): void {
+    for (const def of AUDIO) if (def.kind === 'sfx' && hasFinalAudio(def.file)) this.loadBuffer(def.file);
+  }
+
+  private loadBuffer(file: string): Promise<AudioBuffer | null> {
+    let p = this.buffers.get(file);
+    if (!p) {
+      const ctx = this.ctx!;
+      p = fetch(file)
+        .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(String(r.status)))))
+        .then((b) => new Promise<AudioBuffer>((res, rej) => void ctx.decodeAudioData(b, res, rej)))
+        .catch(() => null);
+      this.buffers.set(file, p);
+    }
+    return p;
+  }
+
+  private playFileMusic(file: string): () => void {
+    const ctx = this.ctx!;
+    const el = new Audio(file);
+    el.loop = true;
+    const fade = ctx.createGain();
+    fade.gain.setValueAtTime(0, ctx.currentTime);
+    fade.gain.linearRampToValueAtTime(1, ctx.currentTime + 0.8);
+    ctx.createMediaElementSource(el).connect(fade);
+    fade.connect(this.fileMusicGain!);
+    if (!document.hidden) void el.play().catch(() => undefined);
+    this.fileMusic = el;
+    return () => {
+      const t = ctx.currentTime;
+      fade.gain.cancelScheduledValues(t);
+      fade.gain.setValueAtTime(fade.gain.value, t);
+      fade.gain.linearRampToValueAtTime(0, t + 0.6);
+      window.setTimeout(() => {
+        el.pause();
+        el.removeAttribute('src');
+        el.load();
+        fade.disconnect();
+      }, 700);
+    };
   }
 
   get currentMusic(): string | undefined {
@@ -90,12 +153,7 @@ export class AudioManager {
     }
     const def = AUDIO.find((a) => a.kind === 'music' && a.key === key);
     if (def && hasFinalAudio(def.file)) {
-      const el = new Audio(def.file);
-      el.loop = true;
-      el.volume = this.musicVol;
-      void el.play().catch(() => undefined);
-      this.fileMusic = el;
-      this.current = { key, stop: () => el.pause() };
+      this.current = { key, stop: this.playFileMusic(def.file) };
       return;
     }
     const theme = THEMES[key];
@@ -206,9 +264,16 @@ export class AudioManager {
     if (!this.ctx || !this.sfxGain) return;
     const def = AUDIO.find((a) => a.kind === 'sfx' && a.key === key);
     if (def && hasFinalAudio(def.file)) {
-      const el = new Audio(def.file);
-      el.volume = this.sfxVol;
-      void el.play().catch(() => undefined);
+      const ctx = this.ctx;
+      const asked = ctx.currentTime;
+      void this.loadBuffer(def.file).then((buf) => {
+        // Encore en chargement trop longtemps : mieux vaut se taire qu'un son à contretemps.
+        if (!buf || ctx.currentTime - asked > 0.4) return;
+        const src = ctx.createBufferSource();
+        src.buffer = buf;
+        src.connect(this.fileSfxGain!);
+        src.start();
+      });
       return;
     }
     const t = this.ctx.currentTime + 0.01;

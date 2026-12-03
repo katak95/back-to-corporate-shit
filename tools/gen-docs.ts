@@ -59,7 +59,7 @@ function assetDoc(assets: A[], audio: Au[]): string {
       out.push('', 'Prompt :', '', '```text', `${BIBLE}\n\n${KIND_RULES[a.kind] ?? ''}\n\nSujet : ${a.brief}\n\nFormat : ${a.width}×${a.height} px${a.transparent ? ', PNG avec transparence' : ''}.`, '```', '');
     }
   }
-  out.push('## Audio', '', 'Fichiers MP3 (ou OGG renommé) déposés dans `public/assets/audio/`. En leur absence, la musique et les bruitages sont synthétisés en WebAudio (`src/audio/AudioManager.ts`). Musiques : boucles de 60 à 120 s, sans voix, mixées à -16 LUFS. Bruitages : moins de 1,5 s.', '');
+  out.push('## Audio', '', 'Fichiers MP3 (ou OGG renommé) déposés dans `public/assets/audio/`. En leur absence, la musique et les bruitages sont synthétisés en WebAudio (`src/audio/AudioManager.ts`). Musiques : pistes instrumentales de 100 à 160 s jouées en boucle (fondu d’entrée et de sortie), mixées à -16 LUFS, MP3 112 kb/s. Bruitages : 0,3 à 3 s, mono, crête à -3,5 dBFS, sans silence initial.', '');
   out.push('| Clé | Type | Fichier | Description |', '|---|---|---|---|');
   for (const a of audio) out.push(`| \`${a.key}\` | ${a.kind} | \`public/${a.file}\` | ${a.brief} |`);
   out.push('');
