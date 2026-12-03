@@ -7,8 +7,8 @@ import { SPRITE_FRAME } from '../art/characters';
 
 export const WORLD_W = 1920;
 export const WORLD_H = 1080;
-/** Échelle d'Éric au premier plan (sprite 640 px de haut). */
-const ERIC_BASE = 0.9;
+/** Échelle d’Éric au premier plan (sprite 640 px de haut) : même taille qu’un PNJ placé au même endroit. */
+const ERIC_BASE = 1.04;
 const WALK_SPEED = 430; // px/s au premier plan
 
 export interface SceneCallbacks {
